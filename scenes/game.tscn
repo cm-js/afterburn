@@ -60,17 +60,17 @@ fill_to = Vector2(0, 1)
 [sub_resource type="RichTextEffect" id="RichTextEffect_kvpfn"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 3423323893075
+metadata/rt = 8345993943184
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_dinhu"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
-metadata/rt = 3423323893075
+metadata/rt = 8345993943184
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_kvuet"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 3423323893075
+metadata/rt = 8345993943184
 
 [node name="Game" type="Node2D" unique_id=312370892]
 
@@ -80,11 +80,11 @@ unique_name_in_owner = true
 [node name="GroundManager" type="Node" parent="Managers" unique_id=1993673341 node_paths=PackedStringArray("ground_objs")]
 script = ExtResource("1_lbhrr")
 ground_objs = [NodePath("../../Ground/Ground1"), NodePath("../../Ground/Ground2")]
-PLATFORM_SPAWNRATE = 1.0
+PLATFORM_SPAWNRATE = 1.75
 
 [node name="GameManager" type="Node" parent="Managers" unique_id=431671816]
 script = ExtResource("2_iywne")
-enemyList = Array[String](["res://scenes/enemies/missile.tscn"])
+enemyList = Array[String](["res://scenes/enemies/missile.tscn", "res://scenes/enemies/car.tscn"])
 BASE_ENEMY_SPAWNRATE = 3.0
 
 [node name="Player" parent="." unique_id=872563649 instance=ExtResource("1_uwrxv")]
