@@ -26,9 +26,11 @@ func _physics_process(delta: float) -> void:
 	
 	# Sprite direction handling
 	if direction > 0:
-		animated_sprite.flip_h = false
+		animated_sprite.play("move_R")
 	elif direction < 0:
-		animated_sprite.flip_h = true
+		animated_sprite.play("move_L")
+	elif direction == 0:
+		animated_sprite.play("idle")
 
 	# Handle movement
 	if direction:

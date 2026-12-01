@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cvcbw1ryq74k2" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dtbnfrfrn5llw" path="res://assets/textures/afterburnPlayer.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://d0so4doe4pu7x" path="res://assets/textures/afterburnPlayerMove.png" id="3_qhqgy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_57nd2"]
 
@@ -19,6 +20,22 @@ region = Rect2(0, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("2_g2els")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("3_qhqgy")
 region = Rect2(32, 32, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_57nd2"]
@@ -39,6 +56,28 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 1.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}],
+"loop": 1,
+"name": &"move_L",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": 1,
+"name": &"move_R",
+"speed": 2.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=872563649]
@@ -52,6 +91,5 @@ shape = SubResource("CircleShape2D_57nd2")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=693126877]
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_57nd2")
-animation = &"idle"
+animation = &"move_R"
 autoplay = "idle"
-frame_progress = 0.84379023

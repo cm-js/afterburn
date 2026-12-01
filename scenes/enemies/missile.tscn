@@ -11,7 +11,7 @@ size = Vector2(30, 30)
 collision_layer = 2
 collision_mask = 25
 script = ExtResource("1_rfslt")
-enemyType = "Missile"
+enemyType = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1519933702]
 texture = SubResource("PlaceholderTexture2D_57kgq")

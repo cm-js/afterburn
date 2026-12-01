@@ -20,7 +20,7 @@ points = PackedVector2Array(-14, 0, 14, 0, 7, -40, -7, -40)
 [node name="Car" type="Area2D" unique_id=1459144964]
 collision_layer = 18
 script = ExtResource("1_q40b2")
-enemyType = "Car"
+enemyType = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=428836067]
 scale = Vector2(8, 4)
