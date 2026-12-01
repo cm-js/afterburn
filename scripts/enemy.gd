@@ -39,6 +39,7 @@ func _process(delta: float) -> void:
 		# Constantly move towards the player,
 		# slowly gaining speed
 		global_position = global_position.move_toward(player.position, speed * delta)
+		look_at(player.position)
 		speed += 0.1
 	
 	if enemyType == "Car":

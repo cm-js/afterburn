@@ -22,6 +22,7 @@ var enemy_cooldown_cur
 # Reference displays to set
 @onready var distance_label = $"../../UI/GameTrackers/DistanceLabel"
 @onready var score_label = $"../../UI/GameTrackers/ScoreLabel"
+@onready var gameover_label = $"../../UI/GameOver/MarginContainer/VBoxContainer/Info"
 
 # Various UIs to toggle
 @onready var UI_elements = [
@@ -109,6 +110,7 @@ func game_over() -> void:
 	game_state = "inactive"
 	if (score > best_score): best_score = score
 	if (distance > best_distance): best_distance = distance
+	gameover_label.text = "Score: " + str(score) + " | Distance: " + str(int(round(distance)))
 
 # Reset the game
 func game_reset() -> void:

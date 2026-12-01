@@ -60,17 +60,17 @@ fill_to = Vector2(0, 1)
 [sub_resource type="RichTextEffect" id="RichTextEffect_kvpfn"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 8345993943184
+metadata/rt = 1542396647386
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_dinhu"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
-metadata/rt = 8345993943184
+metadata/rt = 1542396647386
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_kvuet"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 8345993943184
+metadata/rt = 1542396647386
 
 [node name="Game" type="Node2D" unique_id=312370892]
 
@@ -424,7 +424,6 @@ theme_override_constants/margin_bottom = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/MarginContainer" unique_id=1331917458]
 layout_mode = 2
-theme_override_constants/separation = 100
 alignment = 1
 
 [node name="Title" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=1829444382]
@@ -433,6 +432,25 @@ theme_override_colors/default_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 80
 bbcode_enabled = true
 text = "[center][wave amp=15.0 freq=10.0 connected=1]GAME OVER"
+fit_content = true
+
+[node name="Info" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=1830571821]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 42
+text = "Score: 1000 | Distance: 1000"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Space" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=808781410]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+text = " "
+fit_content = true
+
+[node name="Space2" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=535608693]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+text = " "
 fit_content = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=131938773]
