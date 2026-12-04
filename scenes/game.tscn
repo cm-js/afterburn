@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bwv14tiv6c3ts" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://cftsko0pimo0r" path="res://scripts/game_manager.gd" id="2_iywne"]
 [ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://Assets/Textures/square.png" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://bo0gl0d4q83cb" path="res://scripts/background_manager.gd" id="3_kvuet"]
 [ext_resource type="Texture2D" uid="uid://rpg2mkcyq3er" path="res://Assets/Textures/starBackground.png" id="4_kvpfn"]
 [ext_resource type="Script" uid="uid://diw5njl7cgqi5" path="res://addons/richtext2/text_effects/effects/rte_sparkle.gd" id="6_0tnpc"]
 [ext_resource type="Script" uid="uid://dhbxvg36y8pfd" path="res://addons/richtext2/text_effects/effects/rte_curspull.gd" id="6_gee14"]
@@ -11,6 +12,7 @@
 [ext_resource type="Script" uid="uid://btr8lrcso2h7o" path="res://scripts/ui_button.gd" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://2f4fi75scxes" path="res://addons/richtext2/richer_text_label.gd" id="6_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://52revbk54m4t" path="res://Assets/Textures/tempBG.jpg" id="7_dinhu"]
+[ext_resource type="Texture2D" uid="uid://djqy3eg8ocwtp" path="res://Assets/Textures/afterBurnBackground2.png" id="7_trtic"]
 [ext_resource type="Script" uid="uid://cuyp5kmoygg6s" path="res://addons/richtext2/text_effects/effects/rte_jit2.gd" id="8_vtaks"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
@@ -80,17 +82,17 @@ fill_to = Vector2(0, 1)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_57nd2"]
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_dinhu"]
+[sub_resource type="RichTextEffect" id="RichTextEffect_trtic"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
 metadata/rt = 1540249163816
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_kvuet"]
+[sub_resource type="RichTextEffect" id="RichTextEffect_ir15t"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
 metadata/rt = 1540249163816
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_trtic"]
+[sub_resource type="RichTextEffect" id="RichTextEffect_ca42v"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
 metadata/rt = 1540249163816
@@ -110,6 +112,9 @@ script = ExtResource("2_iywne")
 enemyList = Array[String](["res://scenes/enemies/missile.tscn", "res://scenes/enemies/car.tscn"])
 BASE_ENEMY_SPAWNRATE = 3.0
 
+[node name="BackgroundManager" type="Node" parent="Managers" unique_id=2024230128]
+script = ExtResource("3_kvuet")
+
 [node name="Player" parent="." unique_id=872563649 instance=ExtResource("1_uwrxv")]
 position = Vector2(0, -100)
 
@@ -126,7 +131,7 @@ position_smoothing_enabled = true
 [node name="Sky" type="Node" parent="Background" unique_id=1927480019]
 
 [node name="Stars" type="AnimatedSprite2D" parent="Background/Sky" unique_id=1402569196]
-modulate = Color(0.15471968, 0.63202536, 0.701333, 1)
+modulate = Color(0.38545883, 0.61197793, 0.6086295, 1)
 z_index = -5
 position = Vector2(0, -600)
 scale = Vector2(6, 6)
@@ -137,9 +142,43 @@ frame_progress = 0.4436328
 [node name="NoStars" type="Sprite2D" parent="Background/Sky" unique_id=2111635644]
 modulate = Color(0, 0.078431375, 0.21568628, 1)
 z_index = -5
-position = Vector2(0, -120)
+position = Vector2(1, -119)
 scale = Vector2(60, 12)
 texture = ExtResource("2_yqjtg")
+
+[node name="Buildings" type="Node" parent="Background" unique_id=1898583321]
+
+[node name="Building 1" type="Sprite2D" parent="Background/Buildings" unique_id=776349528]
+z_index = -4
+position = Vector2(-22, -297)
+scale = Vector2(6, 6)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 100)
+
+[node name="Building 2" type="Sprite2D" parent="Background/Buildings" unique_id=1403133155]
+z_index = -4
+position = Vector2(1778, -291)
+scale = Vector2(6, 6)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 100, 300, 100)
+
+[node name="Building 3" type="Sprite2D" parent="Background/Buildings" unique_id=1371257065]
+z_index = -4
+position = Vector2(3578, -291)
+scale = Vector2(6, 6)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 200, 300, 100)
+
+[node name="Building 4" type="Sprite2D" parent="Background/Buildings" unique_id=1457291869]
+z_index = -4
+position = Vector2(5378, -291)
+scale = Vector2(6, 6)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 300, 300, 100)
 
 [node name="Ground" type="Node" parent="." unique_id=1611696927]
 
@@ -268,9 +307,9 @@ theme_override_font_sizes/mono_font_size = 96
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
-custom_effects = [SubResource("RichTextEffect_dinhu"), SubResource("RichTextEffect_kvuet"), SubResource("RichTextEffect_trtic")]
+custom_effects = [SubResource("RichTextEffect_trtic"), SubResource("RichTextEffect_ir15t"), SubResource("RichTextEffect_ca42v")]
 script = ExtResource("6_u5sy4")
-bbcode = "[center][sparkle][#ff5555][curspull pull:-1][jit2]AFTERBURN"
+bbcode = "[center][sparkle][#6a50f0][curspull pull:-1][jit2]AFTERBURN"
 effects = 2
 alignment = 1
 color = Color(1, 1, 1, 1)
@@ -319,8 +358,8 @@ meta_cursor = 2
 override_bbcodeEnabled = true
 override_clipContents = false
 override_fitContent = true
-metadata/mouse_position = Vector2(-953.8545, 745.31537)
-metadata/frame = 18677
+metadata/mouse_position = Vector2(-1524.0767, -272.59363)
+metadata/frame = 276123
 metadata/rand = Array[int]([4131503738, 2067234231, 3217171959, 2380741849, 670411714, 1348014931, 1265928894, 2290086901, 3479658666])
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/TitleScreen/MarginContainer/VBoxContainer" unique_id=1319595190]
