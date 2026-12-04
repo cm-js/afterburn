@@ -83,17 +83,17 @@ fill_to = Vector2(0, 1)
 [sub_resource type="RichTextEffect" id="RichTextEffect_dinhu"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 2036015905407
+metadata/rt = 2036083014277
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_kvuet"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
-metadata/rt = 2036015905407
+metadata/rt = 2036083014277
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_trtic"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 2036015905407
+metadata/rt = 2036083014277
 
 [node name="Game" type="Node2D" unique_id=312370892]
 
@@ -114,11 +114,13 @@ BASE_ENEMY_SPAWNRATE = 3.0
 position = Vector2(0, -100)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1932517428]
-limit_left = -900
-limit_top = -900
-limit_right = 900
+zoom = Vector2(1.1, 1.1)
+limit_left = -823
+limit_top = -806
+limit_right = 836
 limit_bottom = 150
 position_smoothing_enabled = true
+position_smoothing_speed = 150.0
 
 [node name="Background" type="Node" parent="." unique_id=328960030]
 
