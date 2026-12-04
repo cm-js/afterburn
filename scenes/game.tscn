@@ -83,17 +83,17 @@ fill_to = Vector2(0, 1)
 [sub_resource type="RichTextEffect" id="RichTextEffect_dinhu"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 2036083014277
+metadata/rt = 1540249163816
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_kvuet"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
-metadata/rt = 2036083014277
+metadata/rt = 1540249163816
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_trtic"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 2036083014277
+metadata/rt = 1540249163816
 
 [node name="Game" type="Node2D" unique_id=312370892]
 
@@ -120,14 +120,13 @@ limit_top = -806
 limit_right = 836
 limit_bottom = 150
 position_smoothing_enabled = true
-position_smoothing_speed = 150.0
 
 [node name="Background" type="Node" parent="." unique_id=328960030]
 
 [node name="Sky" type="Node" parent="Background" unique_id=1927480019]
 
 [node name="Stars" type="AnimatedSprite2D" parent="Background/Sky" unique_id=1402569196]
-modulate = Color(1, 0.23921569, 0, 1)
+modulate = Color(0.15471968, 0.63202536, 0.701333, 1)
 z_index = -5
 position = Vector2(0, -600)
 scale = Vector2(6, 6)
@@ -136,7 +135,7 @@ autoplay = "default"
 frame_progress = 0.4436328
 
 [node name="NoStars" type="Sprite2D" parent="Background/Sky" unique_id=2111635644]
-modulate = Color(0, 0.03137255, 0, 1)
+modulate = Color(0, 0.078431375, 0.21568628, 1)
 z_index = -5
 position = Vector2(0, -120)
 scale = Vector2(60, 12)
@@ -230,7 +229,7 @@ texture = SubResource("GradientTexture2D_dinhu")
 
 [node name="Background" type="TextureRect" parent="UI/TitleScreen" unique_id=1902371414]
 visible = false
-modulate = Color(1, 0.23921569, 0, 1)
+modulate = Color(0.15294118, 0.6313726, 0.7019608, 1)
 material = SubResource("CanvasItemMaterial_57nd2")
 offset_right = 1152.0
 offset_bottom = 648.0
