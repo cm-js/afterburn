@@ -59,5 +59,5 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func despawn() -> void:
-	game_manager.score += 1
+	game_manager.points += 1
 	queue_free()

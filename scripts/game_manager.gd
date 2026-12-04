@@ -8,9 +8,11 @@ extends Node
 var game_state # active, paused, or inactive
 
 # Game scoring and other
-var distance
+var distance # Time Lasted, basically
 var best_distance
-var score
+var points # Enemies survived
+var best_points
+var score # A combination of the two
 var best_score
 
 # Enemy management
@@ -47,6 +49,7 @@ func _ready() -> void:
 	game_reset()
 	# TODO -- Saving system for best vars
 	best_distance = 0
+	best_points = 0
 	best_score = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -57,7 +60,7 @@ func _process(delta: float) -> void:
 		
 		# Set UI labels
 		distance_label.text = "Distance: " + str(int(round(distance)))
-		score_label.text = "Score: " + str(score)
+		score_label.text = "Points: " + str(points)
 		
 		# Process enemy spawning
 		enemy_cooldown_cur -= delta
@@ -108,13 +111,16 @@ func swap_ui(num: int) -> void:
 func game_over() -> void:
 	swap_ui(3)
 	game_state = "inactive"
-	if (score > best_score): best_score = score
+	if (points > best_points): best_points = points
 	if (distance > best_distance): best_distance = distance
-	gameover_label.text = "Score: " + str(score) + " | Distance: " + str(int(round(distance)))
+	score = round((distance * (log((points / 5) + 1) + 1)) * 10) / 10
+	if (score > best_score): best_score = score
+	gameover_label.text = "Points: " + str(points) + " | Distance: " + str(int(round(distance))) + "\nScore: " + str(score)
 
 # Reset the game
 func game_reset() -> void:
 	distance = 0
+	points = 0
 	score = 0
 	
 	# Reset the player's position to the center
