@@ -1,11 +1,31 @@
 [gd_scene format=3 uid="uid://cy1vk4inbpvgv"]
 
 [ext_resource type="Script" uid="uid://cumf5185ecc01" path="res://scripts/enemy.gd" id="1_rfslt"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_57kgq"]
-size = Vector2(30, 30)
+[ext_resource type="Texture2D" uid="uid://c5ed5yf2glx27" path="res://assets/textures/Missile.png" id="2_4clx0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ofssx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qigsf"]
+atlas = ExtResource("2_4clx0")
+region = Rect2(11, 10, 7, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kimve"]
+atlas = ExtResource("2_4clx0")
+region = Rect2(43, 10, 7, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57nd2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qigsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kimve")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Missile" type="Area2D" unique_id=1781694416]
 collision_layer = 2
@@ -13,12 +33,15 @@ collision_mask = 25
 script = ExtResource("1_rfslt")
 enemyType = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1519933702]
-texture = SubResource("PlaceholderTexture2D_57kgq")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=526001414]
 scale = Vector2(1.4, 1.4)
 shape = SubResource("CircleShape2D_ofssx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1801926422]
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_57nd2")
+autoplay = "default"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

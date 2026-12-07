@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 			
 			# Move object back to the right if off-screen
 			if ground_objs[i].position.x < -2500:
-				ground_objs[i].position += Vector2(6400, 0)
+				ground_objs[i].position += Vector2(ground_objs[i].get_child(1).get_rect().size.x * ground_objs[i].get_child(1).scale.x * ground_objs.size(), 0)
 		
 		# Process platform spawning
 		platform_cooldown_cur -= delta

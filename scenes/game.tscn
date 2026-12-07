@@ -3,16 +3,17 @@
 [ext_resource type="Script" uid="uid://tv6s4skinmlt" path="res://scripts/ground_manager.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bwv14tiv6c3ts" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://cftsko0pimo0r" path="res://scripts/game_manager.gd" id="2_iywne"]
-[ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://Assets/Textures/square.png" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://assets/textures/square.png" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://bo0gl0d4q83cb" path="res://scripts/background_manager.gd" id="3_kvuet"]
-[ext_resource type="Texture2D" uid="uid://rpg2mkcyq3er" path="res://Assets/Textures/starBackground.png" id="4_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://rpg2mkcyq3er" path="res://assets/textures/starBackground.png" id="4_kvpfn"]
 [ext_resource type="Script" uid="uid://diw5njl7cgqi5" path="res://addons/richtext2/text_effects/effects/rte_sparkle.gd" id="6_0tnpc"]
 [ext_resource type="Script" uid="uid://dhbxvg36y8pfd" path="res://addons/richtext2/text_effects/effects/rte_curspull.gd" id="6_gee14"]
 [ext_resource type="Script" uid="uid://cumf5185ecc01" path="res://scripts/enemy.gd" id="6_kvpfn"]
 [ext_resource type="Script" uid="uid://btr8lrcso2h7o" path="res://scripts/ui_button.gd" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://2f4fi75scxes" path="res://addons/richtext2/richer_text_label.gd" id="6_u5sy4"]
-[ext_resource type="Texture2D" uid="uid://52revbk54m4t" path="res://Assets/Textures/tempBG.jpg" id="7_dinhu"]
-[ext_resource type="Texture2D" uid="uid://djqy3eg8ocwtp" path="res://Assets/Textures/afterBurnBackground2.png" id="7_trtic"]
+[ext_resource type="Texture2D" uid="uid://52revbk54m4t" path="res://assets/textures/tempBG.jpg" id="7_dinhu"]
+[ext_resource type="Texture2D" uid="uid://djqy3eg8ocwtp" path="res://assets/textures/afterBurnBackground2.png" id="7_trtic"]
+[ext_resource type="Texture2D" uid="uid://dj8cgdpu83lx0" path="res://assets/textures/AfterburnGround.png" id="8_ir15t"]
 [ext_resource type="Script" uid="uid://cuyp5kmoygg6s" path="res://addons/richtext2/text_effects/effects/rte_jit2.gd" id="8_vtaks"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
@@ -41,24 +42,6 @@ animations = [{
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p57ef"]
 
-[sub_resource type="Gradient" id="Gradient_trtic"]
-colors = PackedColorArray(1, 1, 1, 1, 0.7, 0.7, 0.7, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_trtic"]
-gradient = SubResource("Gradient_trtic")
-width = 32
-height = 32
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iywne"]
-
-[sub_resource type="Gradient" id="Gradient_ir15t"]
-colors = PackedColorArray(0.7, 0.7, 0.7, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_rysoc"]
-gradient = SubResource("Gradient_ir15t")
-width = 32
-height = 32
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57nd2"]
 
 [sub_resource type="Gradient" id="Gradient_kvpfn"]
@@ -85,17 +68,17 @@ fill_to = Vector2(0, 1)
 [sub_resource type="RichTextEffect" id="RichTextEffect_trtic"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 1540249163816
+metadata/rt = 1538504333303
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_ir15t"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
-metadata/rt = 1540249163816
+metadata/rt = 1538504333303
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_ca42v"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 1540249163816
+metadata/rt = 1538504333303
 
 [node name="Game" type="Node2D" unique_id=312370892]
 
@@ -104,25 +87,29 @@ unique_name_in_owner = true
 
 [node name="GroundManager" type="Node" parent="Managers" unique_id=1993673341 node_paths=PackedStringArray("ground_objs")]
 script = ExtResource("1_lbhrr")
-ground_objs = [NodePath("../../Ground/Ground1"), NodePath("../../Ground/Ground2")]
+ground_objs = [NodePath("../../Ground/Ground1"), NodePath("../../Ground/Ground2"), NodePath("../../Ground/Ground3"), NodePath("../../Ground/Ground4")]
 PLATFORM_SPAWNRATE = 1.75
 
 [node name="GameManager" type="Node" parent="Managers" unique_id=431671816]
 script = ExtResource("2_iywne")
-enemyList = Array[String](["res://scenes/enemies/missile.tscn", "res://scenes/enemies/car.tscn"])
+enemyList = Array[String](["res://scenes/enemies/car.tscn", "res://scenes/enemies/missile.tscn"])
+enemyReqs = Array[float]([0.0, 100.0])
 BASE_ENEMY_SPAWNRATE = 3.0
+SPAWN_ENEMIES = true
 
-[node name="BackgroundManager" type="Node" parent="Managers" unique_id=2024230128]
+[node name="BackgroundManager" type="Node" parent="Managers" unique_id=2024230128 node_paths=PackedStringArray("bg_objs")]
 script = ExtResource("3_kvuet")
+bg_objs = [NodePath("../../Background/Buildings/Layer 1/Building 1"), NodePath("../../Background/Buildings/Layer 1/Building 2"), NodePath("../../Background/Buildings/Layer 1/Building 3"), NodePath("../../Background/Buildings/Layer 1/Building 4"), NodePath("../../Background/Buildings/Layer 2/Building 2_1"), NodePath("../../Background/Buildings/Layer 2/Building 2_2"), NodePath("../../Background/Buildings/Layer 2/Building 2_3"), NodePath("../../Background/Buildings/Layer 2/Building 2_4")]
+speed = 1.5
 
 [node name="Player" parent="." unique_id=872563649 instance=ExtResource("1_uwrxv")]
 position = Vector2(0, -100)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1932517428]
 zoom = Vector2(1.1, 1.1)
-limit_left = -823
-limit_top = -806
-limit_right = 836
+limit_left = -870
+limit_top = -870
+limit_right = 870
 limit_bottom = 150
 position_smoothing_enabled = true
 
@@ -148,34 +135,74 @@ texture = ExtResource("2_yqjtg")
 
 [node name="Buildings" type="Node" parent="Background" unique_id=1898583321]
 
-[node name="Building 1" type="Sprite2D" parent="Background/Buildings" unique_id=776349528]
-z_index = -4
+[node name="Layer 1" type="Node" parent="Background/Buildings" unique_id=1827528082]
+
+[node name="Building 1" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=776349528]
+modulate = Color(0.6, 0.6, 0.6, 1)
+z_index = -5
 position = Vector2(-22, -297)
 scale = Vector2(6, 6)
 texture = ExtResource("7_trtic")
 region_enabled = true
 region_rect = Rect2(0, 0, 300, 100)
 
-[node name="Building 2" type="Sprite2D" parent="Background/Buildings" unique_id=1403133155]
-z_index = -4
+[node name="Building 2" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=1403133155]
+modulate = Color(0.6, 0.6, 0.6, 1)
+z_index = -5
 position = Vector2(1778, -291)
 scale = Vector2(6, 6)
 texture = ExtResource("7_trtic")
 region_enabled = true
 region_rect = Rect2(0, 100, 300, 100)
 
-[node name="Building 3" type="Sprite2D" parent="Background/Buildings" unique_id=1371257065]
-z_index = -4
+[node name="Building 3" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=1371257065]
+modulate = Color(0.6, 0.6, 0.6, 1)
+z_index = -5
 position = Vector2(3578, -291)
 scale = Vector2(6, 6)
 texture = ExtResource("7_trtic")
 region_enabled = true
 region_rect = Rect2(0, 200, 300, 100)
 
-[node name="Building 4" type="Sprite2D" parent="Background/Buildings" unique_id=1457291869]
-z_index = -4
+[node name="Building 4" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=1457291869]
+modulate = Color(0.6, 0.6, 0.6, 1)
+z_index = -5
 position = Vector2(5378, -291)
 scale = Vector2(6, 6)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 300, 300, 100)
+
+[node name="Layer 2" type="Node" parent="Background/Buildings" unique_id=550759317]
+
+[node name="Building 2_1" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=82079994]
+z_index = -4
+position = Vector2(3269, -200)
+scale = Vector2(-4, 4)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 100)
+
+[node name="Building 2_2" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=467535954]
+z_index = -4
+position = Vector2(2069, -196)
+scale = Vector2(-4, 4)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 100, 300, 100)
+
+[node name="Building 2_3" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=605468916]
+z_index = -4
+position = Vector2(869, -196)
+scale = Vector2(-4, 4)
+texture = ExtResource("7_trtic")
+region_enabled = true
+region_rect = Rect2(0, 200, 300, 100)
+
+[node name="Building 2_4" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=909122354]
+z_index = -4
+position = Vector2(-331, -196)
+scale = Vector2(-4, 4)
 texture = ExtResource("7_trtic")
 region_enabled = true
 region_rect = Rect2(0, 300, 300, 100)
@@ -183,29 +210,82 @@ region_rect = Rect2(0, 300, 300, 100)
 [node name="Ground" type="Node" parent="." unique_id=1611696927]
 
 [node name="Ground1" type="StaticBody2D" parent="Ground" unique_id=1960549419]
+z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
+position = Vector2(-300, 0)
 collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground1" unique_id=797482245]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground/Ground1" unique_id=2142643999]
-position = Vector2(0, 80)
-scale = Vector2(100, 5)
-texture = SubResource("GradientTexture2D_trtic")
+position = Vector2(0, 40)
+scale = Vector2(10, 10)
+texture = ExtResource("8_ir15t")
+region_enabled = true
+region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground2" type="StaticBody2D" parent="Ground" unique_id=119359094]
+[node name="Ground2" type="StaticBody2D" parent="Ground" unique_id=557769230]
+z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
-position = Vector2(3200, 0)
+position = Vector2(980, 0)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground2" unique_id=1336439626]
-shape = SubResource("WorldBoundaryShape2D_iywne")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground2" unique_id=1937022275]
+shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground2" unique_id=1125323932]
-position = Vector2(0, 80)
-scale = Vector2(100, 5)
-texture = SubResource("GradientTexture2D_rysoc")
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground2" unique_id=1367808884]
+position = Vector2(0, 40)
+scale = Vector2(10, 10)
+texture = ExtResource("8_ir15t")
+region_enabled = true
+region_rect = Rect2(0, 24, 128, 8)
+
+[node name="Ground3" type="StaticBody2D" parent="Ground" unique_id=754843670]
+z_index = -1
+material = SubResource("CanvasItemMaterial_uwrxv")
+position = Vector2(2260, 0)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground3" unique_id=1062065006]
+shape = SubResource("WorldBoundaryShape2D_p57ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground3" unique_id=157160545]
+position = Vector2(0, 40)
+scale = Vector2(10, 10)
+texture = ExtResource("8_ir15t")
+region_enabled = true
+region_rect = Rect2(0, 24, 128, 8)
+
+[node name="Ground4" type="StaticBody2D" parent="Ground" unique_id=578828454]
+z_index = -1
+material = SubResource("CanvasItemMaterial_uwrxv")
+position = Vector2(3540, 0)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground4" unique_id=450916022]
+shape = SubResource("WorldBoundaryShape2D_p57ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground4" unique_id=477045745]
+position = Vector2(0, 40)
+scale = Vector2(10, 10)
+texture = ExtResource("8_ir15t")
+region_enabled = true
+region_rect = Rect2(0, 24, 128, 8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=24541987]
+modulate = Color(0.25, 0.25, 0.25, 1)
+z_index = -2
+position = Vector2(0, 128)
+scale = Vector2(60, 8)
+texture = ExtResource("2_yqjtg")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Ground" unique_id=2106128260]
+modulate = Color(0.32, 0.32, 0.32, 1)
+z_index = -1
+position = Vector2(0, 201)
+scale = Vector2(60, 8)
+texture = ExtResource("2_yqjtg")
 
 [node name="ArenaBorders" type="Node" parent="." unique_id=1502354904]
 

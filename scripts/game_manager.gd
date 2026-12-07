@@ -17,6 +17,7 @@ var best_score
 
 # Enemy management
 @export var enemyList: Array[String] = []
+@export var enemyReqs: Array[float] = []
 @export var BASE_ENEMY_SPAWNRATE: float
 var enemy_cooldown
 var enemy_cooldown_cur
@@ -33,6 +34,9 @@ var enemy_cooldown_cur
 	$"../../UI/PauseMenu", # Pause Menu
 	$"../../UI/GameOver" # Game Over Screen
 ]
+
+# Debugging tools
+@export var SPAWN_ENEMIES: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -65,11 +69,16 @@ func _process(delta: float) -> void:
 		# Process enemy spawning
 		enemy_cooldown_cur -= delta
 		if (enemy_cooldown_cur <= 0):
+			if !SPAWN_ENEMIES: return
 			enemy_cooldown_cur = enemy_cooldown
 			
 			# Clone eneny.tscn with random enemy type
-			var enemy = load(enemyList.pick_random())
-			var instance = enemy.instantiate()
+			var enemy = enemyList.pick_random()
+			# Pick an unlocked enemy if the chosen one isn't
+			while enemyReqs[enemyList.bsearch(enemy)] > distance:
+				print("Not enough distance traveled! Picking a new enemy...")
+				enemy = enemyList.pick_random()
+			var instance = load(enemy).instantiate()
 			add_child(instance)
 			print("Enemy loaded.")
 		
