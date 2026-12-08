@@ -65,20 +65,20 @@ fill_to = Vector2(0, 1)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_57nd2"]
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_trtic"]
+[sub_resource type="RichTextEffect" id="RichTextEffect_ir15t"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 1538504333303
-
-[sub_resource type="RichTextEffect" id="RichTextEffect_ir15t"]
-resource_name = "curspull"
-script = ExtResource("6_gee14")
-metadata/rt = 1538504333303
+metadata/rt = 1539661961210
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_ca42v"]
+resource_name = "curspull"
+script = ExtResource("6_gee14")
+metadata/rt = 1539661961210
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_rysoc"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 1538504333303
+metadata/rt = 1539661961210
 
 [node name="Game" type="Node2D" unique_id=312370892]
 
@@ -87,14 +87,14 @@ unique_name_in_owner = true
 
 [node name="GroundManager" type="Node" parent="Managers" unique_id=1993673341 node_paths=PackedStringArray("ground_objs")]
 script = ExtResource("1_lbhrr")
-ground_objs = [NodePath("../../Ground/Ground1"), NodePath("../../Ground/Ground2"), NodePath("../../Ground/Ground3"), NodePath("../../Ground/Ground4")]
+ground_objs = [NodePath("../../Ground/Ground1"), NodePath("../../Ground/Ground2"), NodePath("../../Ground/Ground3"), NodePath("../../Ground/Ground4"), NodePath("../../Ground/Ground5"), NodePath("../../Ground/Ground6")]
 PLATFORM_SPAWNRATE = 1.75
 
 [node name="GameManager" type="Node" parent="Managers" unique_id=431671816]
 script = ExtResource("2_iywne")
 enemyList = Array[String](["res://scenes/enemies/car.tscn", "res://scenes/enemies/missile.tscn"])
 enemyReqs = Array[float]([0.0, 100.0])
-BASE_ENEMY_SPAWNRATE = 3.0
+BASE_ENEMY_SPAWNRATE = 3.5
 SPAWN_ENEMIES = true
 
 [node name="BackgroundManager" type="Node" parent="Managers" unique_id=2024230128 node_paths=PackedStringArray("bg_objs")]
@@ -212,7 +212,8 @@ region_rect = Rect2(0, 300, 300, 100)
 [node name="Ground1" type="StaticBody2D" parent="Ground" unique_id=1960549419]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
-position = Vector2(-300, 0)
+position = Vector2(-800, -5)
+scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground1" unique_id=797482245]
@@ -225,66 +226,96 @@ texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground2" type="StaticBody2D" parent="Ground" unique_id=557769230]
+[node name="Ground2" type="StaticBody2D" parent="Ground" unique_id=1275747803]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
-position = Vector2(980, 0)
+position = Vector2(-416, -5)
+scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground2" unique_id=1937022275]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground2" unique_id=408625376]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground2" unique_id=1367808884]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground2" unique_id=810845790]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground3" type="StaticBody2D" parent="Ground" unique_id=754843670]
+[node name="Ground3" type="StaticBody2D" parent="Ground" unique_id=135498678]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
-position = Vector2(2260, 0)
+position = Vector2(-32, -5)
+scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground3" unique_id=1062065006]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground3" unique_id=218799359]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground3" unique_id=157160545]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground3" unique_id=1675903864]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground4" type="StaticBody2D" parent="Ground" unique_id=578828454]
+[node name="Ground4" type="StaticBody2D" parent="Ground" unique_id=326234962]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
-position = Vector2(3540, 0)
+position = Vector2(352, -5)
+scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground4" unique_id=450916022]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground4" unique_id=477242185]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground4" unique_id=477045745]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground4" unique_id=265116566]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=24541987]
-modulate = Color(0.25, 0.25, 0.25, 1)
-z_index = -2
-position = Vector2(0, 128)
-scale = Vector2(60, 8)
-texture = ExtResource("2_yqjtg")
+[node name="Ground5" type="StaticBody2D" parent="Ground" unique_id=618627748]
+z_index = -1
+material = SubResource("CanvasItemMaterial_uwrxv")
+position = Vector2(736, -5)
+scale = Vector2(0.3, 0.3)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground5" unique_id=1343543174]
+shape = SubResource("WorldBoundaryShape2D_p57ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground5" unique_id=296369482]
+position = Vector2(0, 40)
+scale = Vector2(10, 10)
+texture = ExtResource("8_ir15t")
+region_enabled = true
+region_rect = Rect2(0, 24, 128, 8)
+
+[node name="Ground6" type="StaticBody2D" parent="Ground" unique_id=1818407995]
+z_index = -1
+material = SubResource("CanvasItemMaterial_uwrxv")
+position = Vector2(1120, -5)
+scale = Vector2(0.3, 0.3)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground6" unique_id=966107839]
+shape = SubResource("WorldBoundaryShape2D_p57ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground6" unique_id=1409625230]
+position = Vector2(0, 40)
+scale = Vector2(10, 10)
+texture = ExtResource("8_ir15t")
+region_enabled = true
+region_rect = Rect2(0, 24, 128, 8)
 
 [node name="Sprite2D2" type="Sprite2D" parent="Ground" unique_id=2106128260]
 modulate = Color(0.32, 0.32, 0.32, 1)
 z_index = -1
-position = Vector2(0, 201)
-scale = Vector2(60, 8)
+position = Vector2(0, 170)
+scale = Vector2(60, 9.6)
 texture = ExtResource("2_yqjtg")
 
 [node name="ArenaBorders" type="Node" parent="." unique_id=1502354904]
@@ -387,7 +418,7 @@ theme_override_font_sizes/mono_font_size = 96
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
-custom_effects = [SubResource("RichTextEffect_trtic"), SubResource("RichTextEffect_ir15t"), SubResource("RichTextEffect_ca42v")]
+custom_effects = [SubResource("RichTextEffect_ir15t"), SubResource("RichTextEffect_ca42v"), SubResource("RichTextEffect_rysoc")]
 script = ExtResource("6_u5sy4")
 bbcode = "[center][sparkle][#6a50f0][curspull pull:-1][jit2]AFTERBURN"
 effects = 2
@@ -558,7 +589,7 @@ hoverColor = Color(0.7, 0.7, 0.7, 1)
 
 [node name="Background" type="TextureRect" parent="UI/GameOver" unique_id=862075298]
 visible = false
-modulate = Color(0, 0, 0, 0.7058824)
+modulate = Color(0.1, 0, 0, 0.78431374)
 material = SubResource("CanvasItemMaterial_57nd2")
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -593,6 +624,7 @@ fit_content = true
 [node name="Info" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=1830571821]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
 text = "Score: 1000 | Distance: 1000"
 fit_content = true
 horizontal_alignment = 1

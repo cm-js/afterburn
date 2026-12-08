@@ -7,7 +7,8 @@ var game_manager
 func _ready() -> void:
 	ground_manager = get_parent()
 	game_manager = get_parent().get_parent().get_node("GameManager")
-	position = Vector2(1200, -(randi() % 750) - 150)
+	# Choose a random y-value between -150 and -750
+	position = Vector2(1200, -(randi() % 600) - 150)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

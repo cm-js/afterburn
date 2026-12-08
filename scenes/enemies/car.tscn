@@ -2,11 +2,48 @@
 
 [ext_resource type="Script" uid="uid://cumf5185ecc01" path="res://scripts/enemy.gd" id="1_q40b2"]
 [ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://assets/textures/square.png" id="2_50v30"]
+[ext_resource type="Texture2D" uid="uid://cb7ftvrsqk2xp" path="res://assets/textures/copCars.png" id="2_ld76f"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_57kgq"]
 size = Vector2(30, 30)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rfslt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86l62"]
+atlas = ExtResource("2_ld76f")
+region = Rect2(0, 11, 32, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7rmd"]
+atlas = ExtResource("2_ld76f")
+region = Rect2(32, 11, 32, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10lyu"]
+atlas = ExtResource("2_ld76f")
+region = Rect2(64, 11, 32, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvt0h"]
+atlas = ExtResource("2_ld76f")
+region = Rect2(96, 11, 32, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57nd2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86l62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7rmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10lyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvt0h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57kgq"]
 
@@ -23,6 +60,7 @@ script = ExtResource("1_q40b2")
 enemyType = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=428836067]
+visible = false
 scale = Vector2(8, 4)
 texture = SubResource("PlaceholderTexture2D_57kgq")
 
@@ -31,6 +69,13 @@ position = Vector2(0, 7.5)
 rotation = 1.5707964
 scale = Vector2(5, 7.5)
 shape = SubResource("CapsuleShape2D_rfslt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=10062075]
+position = Vector2(0, -10)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_57nd2")
+autoplay = "default"
+frame_progress = 0.59883475
 
 [node name="ExtraColliders" type="Node" parent="." unique_id=1577022960]
 
@@ -59,11 +104,12 @@ shape = SubResource("RectangleShape2D_ld76f")
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=477799826]
-position = Vector2(0, -42)
+position = Vector2(0, -30)
 scale = Vector2(8, 0.5)
 shape = SubResource("ConvexPolygonShape2D_ld76f")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1411349019]
+visible = false
 position = Vector2(0, -52.975)
 scale = Vector2(6, 0.4)
 texture = ExtResource("2_50v30")

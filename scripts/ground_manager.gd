@@ -26,15 +26,17 @@ func _process(delta: float) -> void:
 			ground_objs[i].position -= Vector2(speed, 0)
 			
 			# Move object back to the right if off-screen
-			if ground_objs[i].position.x < -2500:
-				ground_objs[i].position += Vector2(ground_objs[i].get_child(1).get_rect().size.x * ground_objs[i].get_child(1).scale.x * ground_objs.size(), 0)
+			if ground_objs[i].position.x < -1250:
+				#                          Position Var           Size of the Texture              Scale of the Sprite                   Scale of the Object      Ground Amt
+				ground_objs[i].position += Vector2(ground_objs[i].get_child(1).get_rect().size.x * ground_objs[i].get_child(1).scale.x * ground_objs[i].scale.x * ground_objs.size(), 0)
 		
 		# Process platform spawning
 		platform_cooldown_cur -= delta
 		if (platform_cooldown_cur <= 0):
+			# Reset platform cooldown
 			platform_cooldown_cur = platform_cooldown
 			
-			# Clone eneny.tscn with random enemy type
+			# Clone platform scene with a new platform
 			var platform = load("res://scenes/platform.tscn")
 			var instance = platform.instantiate()
 			add_child(instance)

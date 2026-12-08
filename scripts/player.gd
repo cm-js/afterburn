@@ -18,12 +18,13 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump
+	# Handle jump if any jump key is pressed and jumping is allowed
 	if Input.is_action_just_pressed("jump") and (is_on_floor() || !doubleJumped):
 		velocity.y = JUMP_VELOCITY
 		doubleJumped = true
 	
-	# Hovering
+	# Let the player hover if having already double jumped
+	# and is holding the jump key
 	if Input.is_action_pressed("jump") && (floor(velocity.y / 20) == 0 || hoverCooldown < HOVER_TIME):
 		hoverCooldown -= delta
 		if (hoverCooldown > 0 && doubleJumped): velocity.y = 0

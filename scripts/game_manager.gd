@@ -70,6 +70,7 @@ func _process(delta: float) -> void:
 		enemy_cooldown_cur -= delta
 		if (enemy_cooldown_cur <= 0):
 			if !SPAWN_ENEMIES: return
+			# Reset enemy spawning cooldown
 			enemy_cooldown_cur = enemy_cooldown
 			
 			# Clone eneny.tscn with random enemy type
@@ -88,9 +89,11 @@ func _process(delta: float) -> void:
 # Runs on key input
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		# Pause the game if active
 		if game_state == "active":
 			game_state = "paused"
 			swap_ui(2)
+		# Resume the game if paused
 		elif game_state == "paused":
 			game_state = "active"
 			swap_ui(1)
@@ -120,14 +123,28 @@ func swap_ui(num: int) -> void:
 func game_over() -> void:
 	swap_ui(3)
 	game_state = "inactive"
-	if (points > best_points): best_points = points
-	if (distance > best_distance): best_distance = distance
-	score = round((distance * (log((points / 5) + 1) + 1)) * 10) / 10
-	if (score > best_score): best_score = score
-	gameover_label.text = "Points: " + str(points) + " | Distance: " + str(int(round(distance))) + "\nScore: " + str(score)
+	# Placeholder Strings
+	var pBest = ""
+	var sBest = ""
+	var dBest = ""
+	var bestString = " [color=yellow][pulse freq=1.0 color=#ffffffaa ease=-2.0][BEST][/pulse][/color]"
+	# Check for new best scores for each scoring variable
+	if (points > best_points): 
+		best_points = points
+		pBest = bestString
+	if (distance > best_distance): 
+		best_distance = distance
+		dBest = bestString
+	score = round((distance * (log((points / 5) + 1) + 1)) * 100) / 100
+	if (score > best_score): 
+		best_score = score
+		sBest = bestString
+	# Display everything in the game over display
+	gameover_label.text = "Points: " + str(points) + pBest + " | Distance: " + str(int(round(distance))) + dBest + "\nScore: " + str(score) + sBest
 
 # Reset the game
 func game_reset() -> void:
+	# Reset the scoring variables
 	distance = 0
 	points = 0
 	score = 0
