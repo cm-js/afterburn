@@ -1,19 +1,20 @@
-[gd_scene format=3 uid="uid://cxiv4o8j3unfe"]
+[gd_scene load_steps=33 format=3 uid="uid://cxiv4o8j3unfe"]
 
 [ext_resource type="Script" uid="uid://tv6s4skinmlt" path="res://scripts/ground_manager.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bwv14tiv6c3ts" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://cftsko0pimo0r" path="res://scripts/game_manager.gd" id="2_iywne"]
-[ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://assets/textures/square.png" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://Assets/Textures/square.png" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://bo0gl0d4q83cb" path="res://scripts/background_manager.gd" id="3_kvuet"]
-[ext_resource type="Texture2D" uid="uid://rpg2mkcyq3er" path="res://assets/textures/starBackground.png" id="4_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://rpg2mkcyq3er" path="res://Assets/Textures/starBackground.png" id="4_kvpfn"]
 [ext_resource type="Script" uid="uid://diw5njl7cgqi5" path="res://addons/richtext2/text_effects/effects/rte_sparkle.gd" id="6_0tnpc"]
 [ext_resource type="Script" uid="uid://dhbxvg36y8pfd" path="res://addons/richtext2/text_effects/effects/rte_curspull.gd" id="6_gee14"]
 [ext_resource type="Script" uid="uid://cumf5185ecc01" path="res://scripts/enemy.gd" id="6_kvpfn"]
 [ext_resource type="Script" uid="uid://btr8lrcso2h7o" path="res://scripts/ui_button.gd" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://2f4fi75scxes" path="res://addons/richtext2/richer_text_label.gd" id="6_u5sy4"]
-[ext_resource type="Texture2D" uid="uid://52revbk54m4t" path="res://assets/textures/tempBG.jpg" id="7_dinhu"]
-[ext_resource type="Texture2D" uid="uid://djqy3eg8ocwtp" path="res://assets/textures/afterBurnBackground2.png" id="7_trtic"]
-[ext_resource type="Texture2D" uid="uid://dj8cgdpu83lx0" path="res://assets/textures/AfterburnGround.png" id="8_ir15t"]
+[ext_resource type="Texture2D" uid="uid://ymace5rcpkm8" path="res://Assets/Textures/afterBurnBackgroundBack.png" id="7_ca42v"]
+[ext_resource type="Texture2D" uid="uid://52revbk54m4t" path="res://Assets/Textures/tempBG.jpg" id="7_dinhu"]
+[ext_resource type="Texture2D" uid="uid://dj8cgdpu83lx0" path="res://Assets/Textures/AfterburnGround.png" id="8_ir15t"]
+[ext_resource type="Texture2D" uid="uid://funba425u1s6" path="res://Assets/Textures/afterBurnBackgroundFront.png" id="8_rysoc"]
 [ext_resource type="Script" uid="uid://cuyp5kmoygg6s" path="res://addons/richtext2/text_effects/effects/rte_jit2.gd" id="8_vtaks"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
@@ -33,7 +34,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kvuet")
 }],
-"loop": 1,
+"loop": true,
 "name": &"default",
 "speed": 1.0
 }]
@@ -65,47 +66,47 @@ fill_to = Vector2(0, 1)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_57nd2"]
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_ir15t"]
+[sub_resource type="RichTextEffect" id="RichTextEffect_ssvqc"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 1539661961210
+metadata/rt = 2502053415520
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_ca42v"]
+[sub_resource type="RichTextEffect" id="RichTextEffect_264po"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
-metadata/rt = 1539661961210
+metadata/rt = 2502053415520
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_rysoc"]
+[sub_resource type="RichTextEffect" id="RichTextEffect_1kice"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 1539661961210
+metadata/rt = 2502053415520
 
-[node name="Game" type="Node2D" unique_id=312370892]
+[node name="Game" type="Node2D"]
 
-[node name="Managers" type="Node" parent="." unique_id=1213134386]
+[node name="Managers" type="Node" parent="."]
 unique_name_in_owner = true
 
-[node name="GroundManager" type="Node" parent="Managers" unique_id=1993673341 node_paths=PackedStringArray("ground_objs")]
+[node name="GroundManager" type="Node" parent="Managers" node_paths=PackedStringArray("ground_objs")]
 script = ExtResource("1_lbhrr")
 ground_objs = [NodePath("../../Ground/Ground1"), NodePath("../../Ground/Ground2"), NodePath("../../Ground/Ground3"), NodePath("../../Ground/Ground4"), NodePath("../../Ground/Ground5"), NodePath("../../Ground/Ground6")]
 PLATFORM_SPAWNRATE = 1.75
 
-[node name="GameManager" type="Node" parent="Managers" unique_id=431671816]
+[node name="GameManager" type="Node" parent="Managers"]
 script = ExtResource("2_iywne")
 enemyList = Array[String](["res://scenes/enemies/car.tscn", "res://scenes/enemies/missile.tscn"])
 enemyReqs = Array[float]([0.0, 100.0])
 BASE_ENEMY_SPAWNRATE = 3.5
 SPAWN_ENEMIES = true
 
-[node name="BackgroundManager" type="Node" parent="Managers" unique_id=2024230128 node_paths=PackedStringArray("bg_objs")]
+[node name="BackgroundManager" type="Node" parent="Managers" node_paths=PackedStringArray("bg_objs")]
 script = ExtResource("3_kvuet")
 bg_objs = [NodePath("../../Background/Buildings/Layer 1/Building 1"), NodePath("../../Background/Buildings/Layer 1/Building 2"), NodePath("../../Background/Buildings/Layer 1/Building 3"), NodePath("../../Background/Buildings/Layer 1/Building 4"), NodePath("../../Background/Buildings/Layer 2/Building 2_1"), NodePath("../../Background/Buildings/Layer 2/Building 2_2"), NodePath("../../Background/Buildings/Layer 2/Building 2_3"), NodePath("../../Background/Buildings/Layer 2/Building 2_4")]
 speed = 1.5
 
-[node name="Player" parent="." unique_id=872563649 instance=ExtResource("1_uwrxv")]
+[node name="Player" parent="." instance=ExtResource("1_uwrxv")]
 position = Vector2(0, -100)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1932517428]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(1.1, 1.1)
 limit_left = -870
 limit_top = -870
@@ -113,11 +114,11 @@ limit_right = 870
 limit_bottom = 150
 position_smoothing_enabled = true
 
-[node name="Background" type="Node" parent="." unique_id=328960030]
+[node name="Background" type="Node" parent="."]
 
-[node name="Sky" type="Node" parent="Background" unique_id=1927480019]
+[node name="Sky" type="Node" parent="Background"]
 
-[node name="Stars" type="AnimatedSprite2D" parent="Background/Sky" unique_id=1402569196]
+[node name="Stars" type="AnimatedSprite2D" parent="Background/Sky"]
 modulate = Color(0.38545883, 0.61197793, 0.6086295, 1)
 z_index = -5
 position = Vector2(0, -600)
@@ -126,201 +127,201 @@ sprite_frames = SubResource("SpriteFrames_57nd2")
 autoplay = "default"
 frame_progress = 0.4436328
 
-[node name="NoStars" type="Sprite2D" parent="Background/Sky" unique_id=2111635644]
-modulate = Color(0, 0.078431375, 0.21568628, 1)
+[node name="NoStars" type="Sprite2D" parent="Background/Sky"]
+modulate = Color(0, 0.078431375, 0.1882353, 1)
 z_index = -5
 position = Vector2(1, -119)
 scale = Vector2(60, 12)
 texture = ExtResource("2_yqjtg")
 
-[node name="Buildings" type="Node" parent="Background" unique_id=1898583321]
+[node name="Buildings" type="Node" parent="Background"]
 
-[node name="Layer 1" type="Node" parent="Background/Buildings" unique_id=1827528082]
+[node name="Layer 1" type="Node" parent="Background/Buildings"]
 
-[node name="Building 1" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=776349528]
+[node name="Building 1" type="Sprite2D" parent="Background/Buildings/Layer 1"]
 modulate = Color(0.6, 0.6, 0.6, 1)
 z_index = -5
-position = Vector2(-22, -297)
+position = Vector2(-22, -452)
 scale = Vector2(6, 6)
-texture = ExtResource("7_trtic")
+texture = ExtResource("7_ca42v")
 region_enabled = true
-region_rect = Rect2(0, 0, 300, 100)
+region_rect = Rect2(0, 0, 300, 150)
 
-[node name="Building 2" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=1403133155]
+[node name="Building 2" type="Sprite2D" parent="Background/Buildings/Layer 1"]
 modulate = Color(0.6, 0.6, 0.6, 1)
 z_index = -5
-position = Vector2(1778, -291)
+position = Vector2(1778, -446)
 scale = Vector2(6, 6)
-texture = ExtResource("7_trtic")
+texture = ExtResource("7_ca42v")
 region_enabled = true
-region_rect = Rect2(0, 100, 300, 100)
+region_rect = Rect2(0, 150, 300, 150)
 
-[node name="Building 3" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=1371257065]
+[node name="Building 3" type="Sprite2D" parent="Background/Buildings/Layer 1"]
 modulate = Color(0.6, 0.6, 0.6, 1)
 z_index = -5
-position = Vector2(3578, -291)
+position = Vector2(3578, -446)
 scale = Vector2(6, 6)
-texture = ExtResource("7_trtic")
+texture = ExtResource("7_ca42v")
 region_enabled = true
-region_rect = Rect2(0, 200, 300, 100)
+region_rect = Rect2(0, 300, 300, 150)
 
-[node name="Building 4" type="Sprite2D" parent="Background/Buildings/Layer 1" unique_id=1457291869]
+[node name="Building 4" type="Sprite2D" parent="Background/Buildings/Layer 1"]
 modulate = Color(0.6, 0.6, 0.6, 1)
 z_index = -5
-position = Vector2(5378, -291)
+position = Vector2(5378, -446)
 scale = Vector2(6, 6)
-texture = ExtResource("7_trtic")
+texture = ExtResource("7_ca42v")
 region_enabled = true
-region_rect = Rect2(0, 300, 300, 100)
+region_rect = Rect2(0, 450, 300, 150)
 
-[node name="Layer 2" type="Node" parent="Background/Buildings" unique_id=550759317]
+[node name="Layer 2" type="Node" parent="Background/Buildings"]
 
-[node name="Building 2_1" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=82079994]
+[node name="Building 2_1" type="Sprite2D" parent="Background/Buildings/Layer 2"]
 z_index = -4
 position = Vector2(3269, -200)
 scale = Vector2(-4, 4)
-texture = ExtResource("7_trtic")
+texture = ExtResource("8_rysoc")
 region_enabled = true
 region_rect = Rect2(0, 0, 300, 100)
 
-[node name="Building 2_2" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=467535954]
+[node name="Building 2_2" type="Sprite2D" parent="Background/Buildings/Layer 2"]
 z_index = -4
 position = Vector2(2069, -196)
 scale = Vector2(-4, 4)
-texture = ExtResource("7_trtic")
+texture = ExtResource("8_rysoc")
 region_enabled = true
 region_rect = Rect2(0, 100, 300, 100)
 
-[node name="Building 2_3" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=605468916]
+[node name="Building 2_3" type="Sprite2D" parent="Background/Buildings/Layer 2"]
 z_index = -4
 position = Vector2(869, -196)
 scale = Vector2(-4, 4)
-texture = ExtResource("7_trtic")
+texture = ExtResource("8_rysoc")
 region_enabled = true
 region_rect = Rect2(0, 200, 300, 100)
 
-[node name="Building 2_4" type="Sprite2D" parent="Background/Buildings/Layer 2" unique_id=909122354]
+[node name="Building 2_4" type="Sprite2D" parent="Background/Buildings/Layer 2"]
 z_index = -4
 position = Vector2(-331, -196)
 scale = Vector2(-4, 4)
-texture = ExtResource("7_trtic")
+texture = ExtResource("8_rysoc")
 region_enabled = true
 region_rect = Rect2(0, 300, 300, 100)
 
-[node name="Ground" type="Node" parent="." unique_id=1611696927]
+[node name="Ground" type="Node" parent="."]
 
-[node name="Ground1" type="StaticBody2D" parent="Ground" unique_id=1960549419]
+[node name="Ground1" type="StaticBody2D" parent="Ground"]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
 position = Vector2(-800, -5)
 scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground1" unique_id=797482245]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground1"]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground1" unique_id=2142643999]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground1"]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground2" type="StaticBody2D" parent="Ground" unique_id=1275747803]
+[node name="Ground2" type="StaticBody2D" parent="Ground"]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
 position = Vector2(-416, -5)
 scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground2" unique_id=408625376]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground2"]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground2" unique_id=810845790]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground2"]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground3" type="StaticBody2D" parent="Ground" unique_id=135498678]
+[node name="Ground3" type="StaticBody2D" parent="Ground"]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
 position = Vector2(-32, -5)
 scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground3" unique_id=218799359]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground3"]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground3" unique_id=1675903864]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground3"]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground4" type="StaticBody2D" parent="Ground" unique_id=326234962]
+[node name="Ground4" type="StaticBody2D" parent="Ground"]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
 position = Vector2(352, -5)
 scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground4" unique_id=477242185]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground4"]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground4" unique_id=265116566]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground4"]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground5" type="StaticBody2D" parent="Ground" unique_id=618627748]
+[node name="Ground5" type="StaticBody2D" parent="Ground"]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
 position = Vector2(736, -5)
 scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground5" unique_id=1343543174]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground5"]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground5" unique_id=296369482]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground5"]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Ground6" type="StaticBody2D" parent="Ground" unique_id=1818407995]
+[node name="Ground6" type="StaticBody2D" parent="Ground"]
 z_index = -1
 material = SubResource("CanvasItemMaterial_uwrxv")
 position = Vector2(1120, -5)
 scale = Vector2(0.3, 0.3)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground6" unique_id=966107839]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground6"]
 shape = SubResource("WorldBoundaryShape2D_p57ef")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground6" unique_id=1409625230]
+[node name="Sprite2D" type="Sprite2D" parent="Ground/Ground6"]
 position = Vector2(0, 40)
 scale = Vector2(10, 10)
 texture = ExtResource("8_ir15t")
 region_enabled = true
 region_rect = Rect2(0, 24, 128, 8)
 
-[node name="Sprite2D2" type="Sprite2D" parent="Ground" unique_id=2106128260]
+[node name="Sprite2D2" type="Sprite2D" parent="Ground"]
 modulate = Color(0.32, 0.32, 0.32, 1)
 z_index = -1
 position = Vector2(0, 170)
 scale = Vector2(60, 9.6)
 texture = ExtResource("2_yqjtg")
 
-[node name="ArenaBorders" type="Node" parent="." unique_id=1502354904]
+[node name="ArenaBorders" type="Node" parent="."]
 
-[node name="L_Border" type="Area2D" parent="ArenaBorders" unique_id=1196918401]
+[node name="L_Border" type="Area2D" parent="ArenaBorders"]
 z_index = -1
 position = Vector2(-900, -470)
 scale = Vector2(1, 40)
@@ -328,16 +329,16 @@ collision_layer = 2
 script = ExtResource("6_kvpfn")
 enemyType = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaBorders/L_Border" unique_id=261625816]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaBorders/L_Border"]
 position = Vector2(-9, 0.025000002)
 scale = Vector2(1, 1.2)
 shape = SubResource("RectangleShape2D_57nd2")
 
-[node name="Sprite2D" type="Sprite2D" parent="ArenaBorders/L_Border" unique_id=2057029569]
+[node name="Sprite2D" type="Sprite2D" parent="ArenaBorders/L_Border"]
 position = Vector2(23, 0)
 texture = SubResource("GradientTexture2D_57nd2")
 
-[node name="R_Border" type="Area2D" parent="ArenaBorders" unique_id=900773948]
+[node name="R_Border" type="Area2D" parent="ArenaBorders"]
 z_index = -1
 position = Vector2(900, -470)
 scale = Vector2(1, 40)
@@ -345,17 +346,17 @@ collision_layer = 2
 script = ExtResource("6_kvpfn")
 enemyType = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaBorders/R_Border" unique_id=1866364263]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaBorders/R_Border"]
 position = Vector2(9, 0)
 scale = Vector2(1, 1.2)
 shape = SubResource("RectangleShape2D_57nd2")
 
-[node name="Sprite2D" type="Sprite2D" parent="ArenaBorders/R_Border" unique_id=1888488485]
+[node name="Sprite2D" type="Sprite2D" parent="ArenaBorders/R_Border"]
 modulate = Color(1, 0, 0, 1)
 position = Vector2(-23, 0)
 texture = SubResource("GradientTexture2D_kvpfn")
 
-[node name="U_Border" type="Area2D" parent="ArenaBorders" unique_id=269452436]
+[node name="U_Border" type="Area2D" parent="ArenaBorders"]
 z_index = -1
 position = Vector2(0, -900)
 scale = Vector2(80, 1)
@@ -363,21 +364,21 @@ collision_layer = 2
 script = ExtResource("6_kvpfn")
 enemyType = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaBorders/U_Border" unique_id=326750343]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaBorders/U_Border"]
 position = Vector2(0, -9)
 scale = Vector2(1.2, 1)
 shape = SubResource("RectangleShape2D_57nd2")
 
-[node name="Sprite2D" type="Sprite2D" parent="ArenaBorders/U_Border" unique_id=1228526872]
+[node name="Sprite2D" type="Sprite2D" parent="ArenaBorders/U_Border"]
 modulate = Color(1, 0, 0, 1)
 position = Vector2(0, 23)
 texture = SubResource("GradientTexture2D_dinhu")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=145236019]
+[node name="UI" type="CanvasLayer" parent="."]
 
-[node name="TitleScreen" type="Node" parent="UI" unique_id=606326076]
+[node name="TitleScreen" type="Node" parent="UI"]
 
-[node name="Background" type="TextureRect" parent="UI/TitleScreen" unique_id=1902371414]
+[node name="Background" type="TextureRect" parent="UI/TitleScreen"]
 visible = false
 modulate = Color(0.15294118, 0.6313726, 0.7019608, 1)
 material = SubResource("CanvasItemMaterial_57nd2")
@@ -386,7 +387,7 @@ offset_bottom = 648.0
 texture = ExtResource("7_dinhu")
 expand_mode = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/TitleScreen" unique_id=2830725]
+[node name="MarginContainer" type="MarginContainer" parent="UI/TitleScreen"]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -400,14 +401,14 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/TitleScreen/MarginContainer" unique_id=1842456895]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/TitleScreen/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Title" type="RichTextLabel" parent="UI/TitleScreen/MarginContainer/VBoxContainer" unique_id=989993946]
-custom_minimum_size = Vector2(0, 1452)
+[node name="Title" type="RichTextLabel" parent="UI/TitleScreen/MarginContainer/VBoxContainer"]
 clip_contents = false
+custom_minimum_size = Vector2(0, 1188)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.19999999, 0.19999999, 0.19999999, 1)
 theme_override_font_sizes/normal_font_size = 96
@@ -418,7 +419,7 @@ theme_override_font_sizes/mono_font_size = 96
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
-custom_effects = [SubResource("RichTextEffect_ir15t"), SubResource("RichTextEffect_ca42v"), SubResource("RichTextEffect_rysoc")]
+custom_effects = [SubResource("RichTextEffect_ssvqc"), SubResource("RichTextEffect_264po"), SubResource("RichTextEffect_1kice")]
 script = ExtResource("6_u5sy4")
 bbcode = "[center][sparkle][#6a50f0][curspull pull:-1][jit2]AFTERBURN"
 effects = 2
@@ -473,11 +474,11 @@ metadata/mouse_position = Vector2(-1524.0767, -272.59363)
 metadata/frame = 276123
 metadata/rand = Array[int]([4131503738, 2067234231, 3217171959, 2380741849, 670411714, 1348014931, 1265928894, 2290086901, 3479658666])
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/TitleScreen/MarginContainer/VBoxContainer" unique_id=1319595190]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/TitleScreen/MarginContainer/VBoxContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="StartButton" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1950282579]
+[node name="StartButton" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Start"
@@ -486,7 +487,7 @@ script = ExtResource("6_p57ef")
 buttonFunction = "Start"
 hoverColor = Color(0.7, 0.7, 0.7, 1)
 
-[node name="OptionsButton" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1425668057]
+[node name="OptionsButton" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Options"
@@ -495,19 +496,19 @@ script = ExtResource("6_p57ef")
 buttonFunction = "N/A"
 hoverColor = Color(0.85390246, 0.6427699, 0.6388989, 1)
 
-[node name="Invis" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1775342252]
+[node name="Invis" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
 
-[node name="Invis2" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1269826664]
+[node name="Invis2" type="Label" parent="UI/TitleScreen/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
 
-[node name="GameTrackers" type="Node" parent="UI" unique_id=1313555663]
+[node name="GameTrackers" type="Node" parent="UI"]
 
-[node name="DistanceLabel" type="Label" parent="UI/GameTrackers" unique_id=1175929860]
+[node name="DistanceLabel" type="Label" parent="UI/GameTrackers"]
 visible = false
 z_index = 1
 offset_left = 10.0
@@ -517,7 +518,7 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 36
 text = "Distance: uhhh"
 
-[node name="ScoreLabel" type="Label" parent="UI/GameTrackers" unique_id=1123543387]
+[node name="ScoreLabel" type="Label" parent="UI/GameTrackers"]
 visible = false
 z_index = 1
 offset_left = 10.0
@@ -528,9 +529,9 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 36
 text = "Score: beats me"
 
-[node name="PauseMenu" type="Node" parent="UI" unique_id=2005411284]
+[node name="PauseMenu" type="Node" parent="UI"]
 
-[node name="Background" type="TextureRect" parent="UI/PauseMenu" unique_id=179789415]
+[node name="Background" type="TextureRect" parent="UI/PauseMenu"]
 visible = false
 modulate = Color(0, 0, 0, 0.7058824)
 material = SubResource("CanvasItemMaterial_57nd2")
@@ -538,7 +539,7 @@ offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("2_yqjtg")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/PauseMenu" unique_id=1519958498]
+[node name="MarginContainer" type="MarginContainer" parent="UI/PauseMenu"]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -552,22 +553,22 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/MarginContainer" unique_id=1264246607]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Title" type="Label" parent="UI/PauseMenu/MarginContainer/VBoxContainer" unique_id=1208618633]
+[node name="Title" type="Label" parent="UI/PauseMenu/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 72
 text = "GAME PAUSED"
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/MarginContainer/VBoxContainer" unique_id=1383759693]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/MarginContainer/VBoxContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="ContinueButton" type="Label" parent="UI/PauseMenu/MarginContainer/VBoxContainer/VBoxContainer" unique_id=519327316]
+[node name="ContinueButton" type="Label" parent="UI/PauseMenu/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Continue"
@@ -576,7 +577,7 @@ script = ExtResource("6_p57ef")
 buttonFunction = "Continue"
 hoverColor = Color(0.7, 0.7, 0.7, 1)
 
-[node name="MenuButton" type="Label" parent="UI/PauseMenu/MarginContainer/VBoxContainer/VBoxContainer" unique_id=849843671]
+[node name="MenuButton" type="Label" parent="UI/PauseMenu/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Back to Menu"
@@ -585,9 +586,9 @@ script = ExtResource("6_p57ef")
 buttonFunction = "ToMenu"
 hoverColor = Color(0.7, 0.7, 0.7, 1)
 
-[node name="GameOver" type="Node" parent="UI" unique_id=2119387926]
+[node name="GameOver" type="Node" parent="UI"]
 
-[node name="Background" type="TextureRect" parent="UI/GameOver" unique_id=862075298]
+[node name="Background" type="TextureRect" parent="UI/GameOver"]
 visible = false
 modulate = Color(0.1, 0, 0, 0.78431374)
 material = SubResource("CanvasItemMaterial_57nd2")
@@ -595,7 +596,7 @@ offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("2_yqjtg")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/GameOver" unique_id=1556105571]
+[node name="MarginContainer" type="MarginContainer" parent="UI/GameOver"]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -609,11 +610,11 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/MarginContainer" unique_id=1331917458]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/MarginContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=1829444382]
+[node name="Title" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/default_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 80
@@ -621,7 +622,7 @@ bbcode_enabled = true
 text = "[center][wave amp=15.0 freq=10.0 connected=1]GAME OVER"
 fit_content = true
 
-[node name="Info" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=1830571821]
+[node name="Info" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 42
 bbcode_enabled = true
@@ -629,23 +630,23 @@ text = "Score: 1000 | Distance: 1000"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="Space" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=808781410]
+[node name="Space" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 48
 text = " "
 fit_content = true
 
-[node name="Space2" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=535608693]
+[node name="Space2" type="RichTextLabel" parent="UI/GameOver/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 48
 text = " "
 fit_content = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/MarginContainer/VBoxContainer" unique_id=131938773]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/MarginContainer/VBoxContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="RestartButton" type="Label" parent="UI/GameOver/MarginContainer/VBoxContainer/VBoxContainer" unique_id=863387580]
+[node name="RestartButton" type="Label" parent="UI/GameOver/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Restart"
@@ -654,7 +655,7 @@ script = ExtResource("6_p57ef")
 buttonFunction = "Start"
 hoverColor = Color(0.7, 0.7, 0.7, 1)
 
-[node name="MenuButton" type="Label" parent="UI/GameOver/MarginContainer/VBoxContainer/VBoxContainer" unique_id=2013584604]
+[node name="MenuButton" type="Label" parent="UI/GameOver/MarginContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Back to Menu"
