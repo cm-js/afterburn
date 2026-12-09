@@ -3,18 +3,18 @@
 [ext_resource type="Script" uid="uid://tv6s4skinmlt" path="res://scripts/ground_manager.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bwv14tiv6c3ts" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://cftsko0pimo0r" path="res://scripts/game_manager.gd" id="2_iywne"]
-[ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://Assets/Textures/square.png" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://cbucn835rislh" path="res://assets/textures/square.png" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://bo0gl0d4q83cb" path="res://scripts/background_manager.gd" id="3_kvuet"]
-[ext_resource type="Texture2D" uid="uid://rpg2mkcyq3er" path="res://Assets/Textures/starBackground.png" id="4_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://rpg2mkcyq3er" path="res://assets/textures/starBackground.png" id="4_kvpfn"]
 [ext_resource type="Script" uid="uid://diw5njl7cgqi5" path="res://addons/richtext2/text_effects/effects/rte_sparkle.gd" id="6_0tnpc"]
 [ext_resource type="Script" uid="uid://dhbxvg36y8pfd" path="res://addons/richtext2/text_effects/effects/rte_curspull.gd" id="6_gee14"]
 [ext_resource type="Script" uid="uid://cumf5185ecc01" path="res://scripts/enemy.gd" id="6_kvpfn"]
 [ext_resource type="Script" uid="uid://btr8lrcso2h7o" path="res://scripts/ui_button.gd" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://2f4fi75scxes" path="res://addons/richtext2/richer_text_label.gd" id="6_u5sy4"]
-[ext_resource type="Texture2D" uid="uid://ymace5rcpkm8" path="res://Assets/Textures/afterBurnBackgroundBack.png" id="7_ca42v"]
-[ext_resource type="Texture2D" uid="uid://52revbk54m4t" path="res://Assets/Textures/tempBG.jpg" id="7_dinhu"]
-[ext_resource type="Texture2D" uid="uid://dj8cgdpu83lx0" path="res://Assets/Textures/AfterburnGround.png" id="8_ir15t"]
-[ext_resource type="Texture2D" uid="uid://funba425u1s6" path="res://Assets/Textures/afterBurnBackgroundFront.png" id="8_rysoc"]
+[ext_resource type="Texture2D" uid="uid://ymace5rcpkm8" path="res://assets/textures/afterBurnBackgroundBack.png" id="7_ca42v"]
+[ext_resource type="Texture2D" uid="uid://52revbk54m4t" path="res://assets/textures/tempBG.jpg" id="7_dinhu"]
+[ext_resource type="Texture2D" uid="uid://dj8cgdpu83lx0" path="res://assets/textures/AfterburnGround.png" id="8_ir15t"]
+[ext_resource type="Texture2D" uid="uid://funba425u1s6" path="res://assets/textures/afterBurnBackgroundFront.png" id="8_rysoc"]
 [ext_resource type="Script" uid="uid://cuyp5kmoygg6s" path="res://addons/richtext2/text_effects/effects/rte_jit2.gd" id="8_vtaks"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
@@ -69,17 +69,17 @@ fill_to = Vector2(0, 1)
 [sub_resource type="RichTextEffect" id="RichTextEffect_ca42v"]
 resource_name = "sparkle"
 script = ExtResource("6_0tnpc")
-metadata/rt = 1552513308741
+metadata/rt = 1552613971972
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_rysoc"]
 resource_name = "curspull"
 script = ExtResource("6_gee14")
-metadata/rt = 1552513308741
+metadata/rt = 1552613971972
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_ssvqc"]
 resource_name = "jit2"
 script = ExtResource("8_vtaks")
-metadata/rt = 1552513308741
+metadata/rt = 1552613971972
 
 [node name="Game" type="Node2D" unique_id=825092040]
 

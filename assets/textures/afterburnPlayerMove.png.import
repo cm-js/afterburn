@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0so4doe4pu7x"
-path="res://.godot/imported/afterburnPlayerMove.png-ce928e87b90290bfe38cd59d537644d2.ctex"
+path="res://.godot/imported/afterburnPlayerMove.png-d8411a9ec932791ec66e73ad043f03d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/afterburnPlayerMove.png"
-dest_files=["res://.godot/imported/afterburnPlayerMove.png-ce928e87b90290bfe38cd59d537644d2.ctex"]
+source_file="res://assets/textures/afterburnPlayerMove.png"
+dest_files=["res://.godot/imported/afterburnPlayerMove.png-d8411a9ec932791ec66e73ad043f03d0.ctex"]
 
 [params]
 

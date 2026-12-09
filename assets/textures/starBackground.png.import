@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rpg2mkcyq3er"
-path="res://.godot/imported/starBackground.png-270b5f1a021a598cfaf43315514fc3e9.ctex"
+path="res://.godot/imported/starBackground.png-685841632919fea800a4273627c98296.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/starBackground.png"
-dest_files=["res://.godot/imported/starBackground.png-270b5f1a021a598cfaf43315514fc3e9.ctex"]
+source_file="res://assets/textures/starBackground.png"
+dest_files=["res://.godot/imported/starBackground.png-685841632919fea800a4273627c98296.ctex"]
 
 [params]
 

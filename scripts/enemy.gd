@@ -22,7 +22,7 @@ func _ready() -> void:
 	
 	# Initialise enemy by type
 	if enemyType == 1: # Missile
-		speed = 80
+		speed = 100
 		position = Vector2(dir * 1000, -(randi() % 1000))
 	
 	if enemyType == 2: # Car
