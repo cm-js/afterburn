@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 			# Reset enemy spawning cooldown
 			enemy_cooldown_cur = enemy_cooldown
 			
-			# Clone eneny.tscn with random enemy type
+			# Clone enemy.tscn with random enemy type
 			var enemy = enemyList.pick_random()
 			# Pick an unlocked enemy if the chosen one isn't
 			while enemyReqs[enemyList.bsearch(enemy)] > distance:
