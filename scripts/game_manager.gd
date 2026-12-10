@@ -74,11 +74,11 @@ func _process(delta: float) -> void:
 			enemy_cooldown_cur = enemy_cooldown
 			
 			# Clone enemy.tscn with random enemy type
-			var enemy = enemyList.pick_random()
+			var enemy = enemyList[randi() % enemyList.size()]
 			# Pick an unlocked enemy if the chosen one isn't
 			while enemyReqs[enemyList.bsearch(enemy)] > distance:
 				print("Not enough distance traveled! Picking a new enemy...")
-				enemy = enemyList.pick_random()
+				enemy = enemyList[randi() % enemyList.size()]
 			var instance = load(enemy).instantiate()
 			add_child(instance)
 			print("Enemy loaded.")

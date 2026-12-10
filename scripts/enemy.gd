@@ -1,10 +1,16 @@
 extends Area2D
 
 # Specifies the enemy type. Only really used to calculate movement
-@export_enum ("Border", "Missile", "Car") var enemyType
+@export_enum ("Border", "Missile", "Car", "Drone") var enemyType
 var speed
 var dir
 var despawning = false # For animations
+
+# For drone movement
+var targetPos
+var t = 0
+var stillTimer = 0
+@export var DRONE_STILL_TIME: float = 5
 
 # Other scripts, to call functions if necessary
 var game_manager
@@ -28,6 +34,10 @@ func _ready() -> void:
 	if enemyType == 2: # Car
 		speed = 650
 		position = Vector2(dir * 1200, -60)
+		
+	if enemyType == 3: # Drone
+		speed = 0.005 # Linear Interpolation SUCKS
+		position = Vector2(dir * 1000, -(randi() % 1000))
 
 func _process(delta: float) -> void:
 	# Don't run if the game is inactive
@@ -36,8 +46,7 @@ func _process(delta: float) -> void:
 	if despawning: return
 	
 	if enemyType == 1: # Missile
-		# Constantly move towards the player,
-		# slowly gaining speed
+		# Constantly move towards the player, slowly gaining speed
 		global_position = global_position.move_toward(player.position, speed * delta)
 		look_at(player.position)
 		speed += 0.04
@@ -49,6 +58,25 @@ func _process(delta: float) -> void:
 		# Despawn if the car is now off-screen
 		if (abs(position.x) > 1300):
 			despawn()
+		
+	if enemyType == 3: # Drone
+		var refPos = Vector2(player.position)
+		var side = -1 if randfn(0.0, 1.0) < 0 else 1
+		stillTimer += delta
+		
+		# Reset the target position if too close to or too far from the player
+		var distance = global_position.distance_to(player.global_position)
+		if distance < 50 || distance > 300 || targetPos == null || stillTimer > DRONE_STILL_TIME:
+			targetPos = Vector2(refPos.x + ((randi() % 200) * side), refPos.y - ((randi() % 100) + 50))
+			if distance < 50: t = 0
+			if distance < 400: speed = 0.001
+			stillTimer = 0
+		
+		#    Time    Speed   Easing
+		t += delta * speed * (sin(3.14 * t) + 1) 
+		if t > 1: t = 1
+		# Apply movement over time
+		position = position.lerp(targetPos, t)
 
 
 
@@ -66,7 +94,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 func despawn() -> void:
 	despawning = true
-	if enemyType == 1:
+	if enemyType == 1 || enemyType == 3:
 		get_child(0).queue_free() # Remove the collider
 		get_child(1).play("explode") # Play the animation
 		await get_tree().create_timer(0.5).timeout # Let the anim play
